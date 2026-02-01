@@ -66,7 +66,34 @@ USE_TESTNET=True  # Set to False for real trading
 
 ### 3. Basic Usage
 
-#### Market Orders
+#### Unified CLI (Recommended)
+The unified CLI provides a single interface for both MARKET and LIMIT orders:
+
+```bash
+# Market Order - Buy 0.01 BTC at current market price
+python src/cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+
+# Market Order - Sell 0.1 ETH at current market price
+python src/cli.py --symbol ETHUSDT --side SELL --type MARKET --quantity 0.1
+
+# Limit Order - Buy 0.01 BTC at $50,000
+python src/cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 50000
+
+# Limit Order - Sell 0.1 ETH at $3,000
+python src/cli.py --symbol ETHUSDT --side SELL --type LIMIT --quantity 0.1 --price 3000
+```
+
+**Unified CLI Arguments:**
+- `--symbol` - Trading pair (e.g., BTCUSDT, ETHUSDT) **[Required]**
+- `--side` - Order side: BUY or SELL **[Required]**
+- `--type` - Order type: MARKET or LIMIT **[Required]**
+- `--quantity` - Order quantity **[Required]**
+- `--price` - Limit price (required for LIMIT orders) **[Optional for MARKET]**
+
+#### Individual Order Scripts
+You can also use the individual order scripts for more specific control:
+
+##### Market Orders
 Execute instant buy/sell at current market price:
 
 ```bash
@@ -77,7 +104,7 @@ python src/market_orders.py BTCUSDT BUY 0.01
 python src/market_orders.py ETHUSDT SELL 0.1
 ```
 
-#### Limit Orders
+##### Limit Orders
 Place orders at specific price points:
 
 ```bash
@@ -163,23 +190,24 @@ python src/advanced/grid.py ETHUSDT 2800 3200 20 0.1
 ```
 binance-bot/
 ├── src/
-│   ├── config.py                  # API configuration
-│   ├── binance_client.py          # API client with authentication
-│   ├── market_orders.py           # Market order execution
-│   ├── limit_orders.py            # Limit order execution
+│   ├── cli.py                      # Unified CLI entry point (MARKET & LIMIT)
+│   ├── config.py                   # API configuration
+│   ├── binance_client.py           # API client with authentication
+│   ├── market_orders.py            # Market order execution
+│   ├── limit_orders.py             # Limit order execution
 │   ├── utils/
-│   │   ├── validator.py           # Input validation
-│   │   └── logger.py              # Logging system
+│   │   ├── validator.py            # Input validation
+│   │   └── logger.py               # Logging system
 │   └── advanced/
-│       ├── stop_limit.py          # Stop-limit orders
-│       ├── oco.py                 # OCO orders
-│       ├── twap.py                # TWAP strategy
-│       └── grid.py                # Grid trading
-├── bot.log                        # Execution logs
-├── requirements.txt               # Python dependencies
-├── .env.example                   # Environment template
-├── .env                           # Your credentials (not in git)
-└── README.md                      # This file
+│       ├── stop_limit_orders.py    # Stop-limit orders
+│       ├── oco_orders.py           # OCO orders
+│       ├── twap_strategy.py        # TWAP strategy
+│       └── grid_trading.py         # Grid trading
+├── bot.log                         # Execution logs
+├── requirements.txt                # Python dependencies
+├── .env.example                    # Environment template
+├── .env                            # Your credentials (not in git)
+└── README.md                       # This file
 ```
 
 ## 🔒 Security Best Practices
@@ -251,6 +279,18 @@ print(orders)
 ```
 
 ## 📖 API Reference
+
+### Unified CLI (Recommended)
+
+The unified CLI provides a single interface for both MARKET and LIMIT orders:
+
+```bash
+# Market Order
+python src/cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+
+# Limit Order
+python src/cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 50000
+```
 
 ### Core Functions
 
